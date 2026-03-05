@@ -1,3 +1,117 @@
+<div id="AmbilAntrean" class="panel-collapse collapse in" aria-expanded="true" style="">
+                            <div class="panel-body">
+                                <p>URL : RS mengirimkan url masing-masing ws yang sudah dibuat untuk diakses oleh sistem BPJS</p>
+                                <p>Fungsi : Mengambil antrean</p>
+                                <p>Method : <b>POST</b></p>
+                                <p>Format : <b>Json</b></p>
+                                <p>Header : <br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>x-token: {token}</b><br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>x-username: {user akses}</b><br>
+                                </p>
+                                <!--- -->
+                                <!-- nav-pills-->
+                                <ul class="nav nav-pills">
+                                    <li class="active">
+                                        <a href="#req-update1" data-toggle="tab">Request</a>
+                                    </li>
+                                    <li>
+                                        <a href="#resp-update1" data-toggle="tab">Response</a>
+                                    </li>
+                                </ul>
+                                <!-- Tab panes -->
+                                <div class="tab-content">
+                                    <div class="tab-pane fade in active" id="req-update1">
+                                        <h4>Request</h4>
+                                        <div class="col-sm-6">
+                                            <!-- code real-->
+                                            <div id="json-req-update">
+                                                <pre>                                                <span class="cpaju">
+{
+    "nomorkartu": "00012345678",
+    "nik": "3212345678987654",
+    "nohp": "085635228888",
+    "kodepoli": "ANA",
+    "norm": "123345",
+    "tanggalperiksa": "2021-01-28",
+    "kodedokter": 12345,
+    "jampraktek": "08:00-16:00",
+    "jeniskunjungan": 1,
+    "nomorreferensi": "0001R0040116A000001"
+}
+                                     </span>
+                                     </pre>
+                                            </div>
+                                            
+                                            <!-- end code real-->
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <!-- notes code real-->
+                                            <div id="json-req-update">
+                                                <pre>                                                <span class="cpaju">
+{
+    "nomorkartu": "{noka pasien BPJS,diisi kosong jika NON JKN}",
+    "nik": "{nika pasien}",
+    "nohp": "{no hp pasien}",
+    "kodepoli": "{memakai kode subspesialis BPJS}",
+    "norm": "{no rekam medis pasien}",
+    "tanggalperiksa": "{tanggal periksa}",
+    "kodedokter": {kode dokter BPJS},
+    "jampraktek": "{jam praktek dokter}",
+    "jeniskunjungan": {1 (Rujukan FKTP), 2 (Rujukan Internal), 3 (Kontrol), 4 (Rujukan Antar RS)},
+    "nomorreferensi": "{norujukan/kontrol pasien JKN,diisi kosong jika NON JKN}"
+}                        
+                                     </span>
+                                     </pre>
+                                            </div>
+                                            <!-- notes end code real-->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="resp-update1">
+                                        <h4>Response</h4>
+                                        <div id="json-res-update">
+                                            <pre>                                            <span class="cpaju">
+{
+   "response": {
+      "nomorantrean": "A-12",
+      "angkaantrean": 12,
+      "kodebooking": "16032021A001",
+      "norm": "123345",
+      "namapoli": "Anak",
+      "namadokter": "Dr. Hendra",
+      "estimasidilayani": 1615869169000,
+      "sisakuotajkn": 5,
+      "kuotajkn": 30,
+      "sisakuotanonjkn": 5,
+      "kuotanonjkn": 30,
+      "keterangan": "Peserta harap 60 menit lebih awal guna pencatatan administrasi."
+   },
+   "metadata": {
+      "message": "Ok",
+      "code": 200
+   }
+}
+                                     </span>
+                                     </pre>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                <!--- nav-pills-->
+<div>
+    <p><b>Catatan:</b></p>
+    <p>
+<b>estimasidilayani : format dalam milisecond</b><br><br>
+Metadata code: <br>
+200: Sukses <br>
+201: Gagal <br>
+202: Pasien Baru <br>
+Ketika RS merespon code 202, mobile JKN akan mengirimkan data pasien baru (hit WS Info Pasien Baru).
+    </p>
+</div>
+                            </div>
+                        </div>
+
+
 <!DOCTYPE html>
 <html>
 
